@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Product>
@@ -16,8 +17,16 @@ class ProductFactory extends Factory
      */
     public function definition(): array
     {
+        $name = fake()->words(3, true);
         return [
-            //
+            'name' => ucfirst($name),
+            'slug' => Str::slug($name),
+            'description' => fake()->paragraph(),
+            'price' => fake()->numberBetween(10, 500) * 1000,
+            'stock' => fake()->numberBetween(0, 100),
+            'image' => null,
+            'is_active' => true,
+            'category_id' => \App\Models\Category::factory(),
         ];
     }
 }
